@@ -243,6 +243,7 @@ $('resetForm').addEventListener('submit',async e=>{e.preventDefault();const {err
   if(error){$('rMsg').textContent=error.message;$('rMsg').className='msg err';return}recovering=false;history.replaceState(null,'',here());afterLogin()});
 $('signOut').onclick=async()=>{await sb.auth.signOut()};
 
+setMode('in');
 if(!sb){show('auth');$('authForm').hidden=true;$('forgot').hidden=true;document.querySelector('.seg').hidden=true;
   amsg(configured?'Could not load the login library — check your connection and reload.':'Setup needed: paste your Supabase URL and anon key into config.js.',true)}
 else sb.auth.onAuthStateChange((event,session)=>{
@@ -401,7 +402,6 @@ window.addEventListener('hashchange',route);
 const ro=new ResizeObserver(()=>{if(!$('v-stats').hidden)renderStats()});ro.observe($('f1'));
 function dayCheck(){const d=todayStr();if(d!==curDay){curDay=d;if(!editId)$('dateIn').value=d;render()}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&user&&profile){dayCheck();syncDown()}});setInterval(dayCheck,30000);
-setMode('in');
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
