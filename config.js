@@ -3,5 +3,5 @@
 // Row Level Security rules in setup.sql. NEVER paste the service_role / secret key here.
 window.TENNER_CONFIG = {
   SUPABASE_URL: "https://uvkxgxseesmklamqgaca.supabase.co",
-  SUPABASE_ANON_KEY: "PASTE-YOUR-ANON-KEY-HERE"
+  SUPABASE_ANON_KEY: "sb_publishable_Li_wuwm-UMuowIVhs4Lrdw_DYa8JPpQ"
 };
